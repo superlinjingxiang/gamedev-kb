@@ -1,0 +1,7 @@
+{
+    "name": "Starfall.Tests",
+    "references": ["Starfall.Core", "Starfall.Gameplay"],
+    "includePlatforms": ["Editor"],
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

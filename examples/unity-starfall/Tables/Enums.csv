@@ -1,0 +1,8 @@
+Enum,Member,Value,Desc
+DamageType,Kinetic,0,动能伤害
+DamageType,Thermal,1,热能伤害
+DamageType,EMP,2,电磁脉冲，优先削减护盾
+Rarity,Common,0,普通
+Rarity,Rare,1,稀有
+Rarity,Epic,2,史诗
+Rarity,Legendary,3,传说

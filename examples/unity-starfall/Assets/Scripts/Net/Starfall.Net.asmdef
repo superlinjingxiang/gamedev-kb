@@ -1,0 +1,7 @@
+{
+    "name": "Starfall.Net",
+    "rootNamespace": "Starfall.Net",
+    "references": ["Starfall.Core"],
+    "includePlatforms": [],
+    "autoReferenced": true
+}

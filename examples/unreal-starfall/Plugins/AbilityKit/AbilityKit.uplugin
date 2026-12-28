@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Ability Kit",
+	"Description": "Slot-based abilities driven by the DT_Weapons / DT_Abilities data tables.",
+	"Category": "Gameplay",
+	"CanContainContent": true,
+	"Modules": [
+		{
+			"Name": "AbilityKit",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

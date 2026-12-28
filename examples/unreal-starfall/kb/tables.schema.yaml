@@ -1,0 +1,12 @@
+# Unreal DataTables exported to CSV (DataTable asset > Export as CSV). The first column header
+# '---' holds the row name and is exposed as the "RowName" field.
+sources:
+  - id: datatables
+    format: csv
+    root: ../Content/Data
+    include: ["DT_*.csv"]
+    header: {name_row: 1, data_start_row: 2}
+    primary_key: RowName
+tables:
+  DT_Weapons: {title: Weapons, description: "Rows referenced by UAKAbilityComponent::SlotRows."}
+id_tokens: {min_digits: 3}

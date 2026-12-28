@@ -1,0 +1,38 @@
+version: 1
+routes:
+  - id: game-modules
+    domain: game
+    description: Module layout, Build.cs dependencies and the plugin boundary
+    aliases: [模块依赖, 模块划分, build.cs, module dependencies]
+    search_terms: [module, dependency, plugin, build]
+    code_prefixes: [Source/, Plugins/AbilityKit/AbilityKit.uplugin]
+    pages: [game/quickstart.md]
+  - id: game-abilities
+    domain: game
+    description: Enhanced Input bindings to ability slots and server-authoritative activation
+    aliases: [技能槽, 技能释放, 按键绑定, 输入绑定, ability slot]
+    search_terms: [ability, slot, input, cooldown, replication]
+    code_prefixes: [Plugins/AbilityKit/Source/, Source/Starfall/]
+    pages: [game/gameplay/abilities-and-input.md]
+  - id: game-net
+    domain: game
+    description: Backend connection subsystem, states and reconnect
+    aliases: [断线重连, 连接状态, 后端连接]
+    search_terms: [net, subsystem, reconnect, connection]
+    code_prefixes: [Source/StarfallNet/]
+    pages: [game/networking/net-subsystem.md]
+  - id: tables-weapons
+    domain: tables
+    description: Weapon numbers (DT_Weapons)
+    aliases: [武器表, 武器配置, DT_Weapons]
+    search_terms: [weapons, dt_weapons]
+    pages: [tables/default.md]
+flows:
+  - id: input-to-cooldown
+    description: Key press -> controller binding -> server activation -> DataTable row -> replicated cooldown
+    aliases: [按键到技能冷却, 输入到技能生效, input to ability]
+    steps:
+      - domain: game
+        routes: [game-abilities]
+      - domain: tables
+        routes: [tables-weapons]

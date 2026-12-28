@@ -1,0 +1,8 @@
+# Project jargon for the Starfall example. Merged on top of the built-in lexicon.
+synonyms:
+  - [跃迁, 切场景, 场景切换, warp]
+  - [补给箱, 宝箱, loot crate, chest]
+  - [能量, 充能, energy]
+  - [顶号, 挤号, logged in elsewhere]
+  - [弹窗, 弹框, popup]
+generic_terms: [starfall]

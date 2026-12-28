@@ -1,0 +1,5 @@
+---,DisplayName,Damage,FireRate,AmmoType,CooldownSeconds
+Rifle_Standard,"Standard Rifle",12,8.0,Kinetic,0
+Rifle_Burst,"Burst Rifle",9,12.0,Kinetic,0.5
+Lance_Plasma,"Plasma Lance",80,0.8,Thermal,4
+Emitter_Ion,"Ion Emitter",25,2.0,EMP,6

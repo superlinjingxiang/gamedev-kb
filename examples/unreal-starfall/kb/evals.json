@@ -1,0 +1,10 @@
+[
+  {"id": "modules", "query": "模块依赖方向是怎样的", "expect": {"pages": ["game/quickstart.md"], "confidence": ["high", "medium"]}},
+  {"id": "input-binding", "query": "how are ability keys bound with enhanced input", "expect": {"pages": ["game/gameplay/abilities-and-input.md"], "files": ["Source/Starfall/Private/SFPlayerController.cpp"], "confidence": ["high", "medium"]}},
+  {"id": "cooldown-server", "query": "技能冷却在服务端怎么判断", "expect": {"pages": ["game/gameplay/abilities-and-input.md"], "files": ["Plugins/AbilityKit/Source/AbilityKit/Private/AKAbilityComponent.cpp"], "confidence": ["high", "medium"]}},
+  {"id": "reconnect", "query": "断线重连几次后回到标题界面", "expect": {"pages": ["game/networking/net-subsystem.md"], "confidence": ["high", "medium"]}},
+  {"id": "weapon-table", "query": "武器表里有哪些字段", "expect": {"domain": "tables", "pages": ["tables/default.md"], "tool": "kb_table_query"}},
+  {"id": "flow", "query": "按键到技能冷却生效的全链路", "expect": {"domain": "all", "pages": ["game/gameplay/abilities-and-input.md"], "confidence": ["high", "medium"]}},
+  {"id": "path", "query": "", "path": "Source/StarfallNet/Private/SFNetSubsystem.cpp", "expect": {"pages": ["game/networking/net-subsystem.md"], "confidence": ["high"]}},
+  {"id": "neg", "query": "how to bake lightmaps for the moon level", "expect": {"confidence": ["low"]}}
+]

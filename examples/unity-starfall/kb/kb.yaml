@@ -1,0 +1,23 @@
+# Example knowledge base for the fictional "Starfall" Unity project.
+name: starfall-unity
+language: zh                      # agent guidance messages in Chinese (en | zh)
+source_root: ..                   # repo:// references resolve against examples/unity-starfall
+routing_map: routing-map.yaml
+lexicon: lexicon.yaml
+domains:
+  client:
+    root: client
+    description: "Unity client: boot, scenes, assets, UI, abilities, inventory mirror, networking"
+    hints: [客户端, client, unity, 前端表现]
+  server:
+    root: server
+    description: "Authoritative game server: gateway login, ability resolution, inventory, loot"
+    hints: [服务端, 服务器, server, backend, 后端]
+  tables:
+    root: tables
+    kind: tables
+    description: "Config tables (xlsx): fields, keys, appended/override layers and enums"
+    hints: [配置表, 配表, 策划表, config table]
+tables:
+  schema: tables.schema.yaml
+  database: .gdkb/tables.sqlite

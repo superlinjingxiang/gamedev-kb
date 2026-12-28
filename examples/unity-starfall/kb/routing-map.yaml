@@ -1,0 +1,131 @@
+version: 1
+
+routes:
+  # ---------------------------------------------------------------- client
+  - id: client-boot
+    domain: client
+    description: Client boot order - tables, services, first scene
+    aliases: [启动流程, 启动顺序, 开机流程, 游戏启动, bootstrap]
+    search_terms: [boot, bootstrap, startup, service hub]
+    code_prefixes: [Assets/Scripts/Core/Boot/]
+    pages: [client/architecture/boot-and-scenes.md, client/quickstart.md]
+  - id: client-scenes
+    domain: client
+    description: Scene transitions (warps) and the loading screen
+    aliases: [跃迁, 切场景, 场景切换, 加载界面, loading screen]
+    search_terms: [scene, warp, loading]
+    code_prefixes: [Assets/Scripts/Core/Scenes/]
+    pages: [client/architecture/boot-and-scenes.md]
+  - id: client-assets
+    domain: client
+    description: Addressables loading, ownership scopes and release
+    aliases: [资源加载, 资源释放, 资源泄漏, addressables]
+    search_terms: [asset, addressables, release, scope]
+    code_prefixes: [Assets/Scripts/Core/Assets/]
+    pages: [client/runtime/asset-loading.md]
+  - id: client-ui
+    domain: client
+    description: UI panel stack, layers and back navigation
+    aliases: [界面栈, 弹窗, 面板, 返回键, ui router]
+    search_terms: [ui, panel, layer, popup]
+    code_prefixes: [Assets/Scripts/UI/]
+    pages: [client/ui/ui-router.md]
+  - id: client-abilities
+    domain: client
+    description: Client ability casting and prediction
+    aliases: [技能释放, 技能冷却, 预测]
+    search_terms: [ability, cast, cooldown, prediction]
+    code_prefixes: [Assets/Scripts/Gameplay/Combat/]
+    pages: [client/gameplay/abilities.md]
+  - id: client-inventory
+    domain: client
+    description: Client inventory mirror and delta sync
+    aliases: [背包同步, 背包显示, 物品同步]
+    search_terms: [inventory, delta, snapshot]
+    code_prefixes: [Assets/Scripts/Gameplay/Inventory/]
+    pages: [client/gameplay/inventory-mirror.md]
+  - id: client-net
+    domain: client
+    description: Connection lifecycle, login handshake, heartbeat, reconnect, message dispatch
+    aliases: [断线重连, 重连, 心跳, 登录握手, 协议分发, 消息分发]
+    search_terms: [session, reconnect, heartbeat, opcode, dispatch]
+    code_prefixes: [Assets/Scripts/Net/]
+    pages: [client/networking/net-session.md]
+
+  # ---------------------------------------------------------------- server
+  - id: server-login
+    domain: server
+    description: Gateway login, single session per account, session tickets and resume
+    aliases: [登录校验, 顶号, 会话票据, 会话恢复]
+    search_terms: [login, gateway, ticket, session, resume]
+    code_prefixes: [Server/Gateway/]
+    pages: [server/gateway/login.md]
+  - id: server-abilities
+    domain: server
+    description: Authoritative ability resolution and damage formula
+    aliases: [技能结算, 伤害计算, 伤害公式, 暴击]
+    search_terms: [resolve, damage, armor, crit]
+    code_prefixes: [Server/World/AbilityResolver.cs]
+    pages: [server/world/ability-resolution.md]
+  - id: server-inventory
+    domain: server
+    description: Item grants, stack limits, bag overflow to mailbox
+    aliases: [发放物品, 加物品, 背包满, 背包上限]
+    search_terms: [grant, inventory, stack, mailbox]
+    code_prefixes: [Server/World/InventoryService.cs]
+    pages: [server/world/inventory-and-loot.md]
+  - id: server-loot
+    domain: server
+    description: Loot group rolls with weights and guaranteed rows
+    aliases: [掉落, 补给箱, 掉落权重, 必掉]
+    search_terms: [loot, drop, weight, roll]
+    code_prefixes: [Server/World/LootRoller.cs]
+    pages: [server/world/inventory-and-loot.md]
+
+  # ---------------------------------------------------------------- tables
+  - id: tables-combat
+    domain: tables
+    description: Ability numbers (AbilityDef)
+    aliases: [技能表, 技能配置, AbilityDef]
+    search_terms: [abilitydef]
+    pages: [tables/combat.md]
+  - id: tables-items
+    domain: tables
+    description: Item templates and drop groups (ItemDef, LootDrop)
+    aliases: [物品表, 道具表, 掉落表, 活动道具, ItemDef, LootDrop]
+    search_terms: [itemdef, lootdrop]
+    pages: [tables/items.md]
+  - id: tables-constants
+    domain: tables
+    description: Global constants (GameConstants)
+    aliases: [全局常量, 常量表, GameConstants]
+    search_terms: [gameconstants, constants]
+    pages: [tables/config.md]
+
+flows:
+  - id: login-to-world
+    description: Client login handshake -> gateway validation -> world entry -> reconnect with ticket
+    aliases: [登录进游戏, 登录流程, 登录到进入世界, login flow]
+    steps:
+      - domain: client
+        routes: [client-net]
+      - domain: server
+        routes: [server-login]
+  - id: cast-to-damage
+    description: Client predicted cast -> server resolution -> AbilityDef numbers
+    aliases: [技能释放到结算, 技能释放到伤害, 技能全链路, cast flow]
+    steps:
+      - domain: client
+        routes: [client-abilities]
+      - domain: server
+        routes: [server-abilities]
+      - domain: tables
+        routes: [tables-combat]
+  - id: loot-to-bag
+    description: Loot roll -> inventory grant -> client delta applied
+    aliases: [掉落到背包, 拾取到背包, 获得物品流程]
+    steps:
+      - domain: server
+        routes: [server-loot, server-inventory]
+      - domain: client
+        routes: [client-inventory]

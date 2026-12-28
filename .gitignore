@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local build artifacts (materialized table databases, OpenWiki work dirs, audit logs)
+.gdkb/
+*.sqlite
+*.sqlite-journal
+audit*.jsonl
+
+# Never commit private denylists or secrets
+*denylist*.txt
+.env
+.env.*

@@ -1,0 +1,17 @@
+# Example knowledge base for the fictional "Starfall" Unreal Engine project.
+name: starfall-unreal
+language: en
+source_root: ..
+domains:
+  game:
+    root: game
+    description: "UE5 game modules: input, ability plugin, networking subsystem"
+    hints: [unreal, ue5, 客户端, client, gameplay]
+  tables:
+    root: tables
+    kind: tables
+    description: "DataTables exported as CSV (Content/Data)"
+    hints: [datatable, 数据表, 配置表]
+tables:
+  schema: tables.schema.yaml
+  database: .gdkb/tables.sqlite

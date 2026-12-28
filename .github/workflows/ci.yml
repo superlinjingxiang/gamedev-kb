@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --python ${{ matrix.python }}
+      - run: uv run ruff check src tests tools
+      - run: uv run mypy
+      - run: uv run pytest
+      - name: Examples stay verified and calibrated
+        shell: bash
+        run: |
+          for kb in examples/unity-starfall/kb examples/unreal-starfall/kb; do
+            uv run gdkb --kb "$kb" verify --strict
+            uv run gdkb --kb "$kb" eval "$kb/evals.json" --min-pass-rate 1.0
+          done
+
+  core-without-extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Core works with zero third-party dependencies
+        run: |
+          pip install --no-deps .
+          gdkb --kb examples/unity-starfall/kb route "boot order" --json > /dev/null
+          gdkb --kb examples/unity-starfall/kb tables build
+
+  leak-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/leak_guard.py
