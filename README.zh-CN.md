@@ -70,7 +70,7 @@ flowchart LR
 ## 快速开始
 
 ```bash
-git clone <本仓库> && cd gamedev-kb
+git clone https://github.com/superlinjingxiang/gamedev-kb.git && cd gamedev-kb
 pip install -e ".[mcp]"                 # 或：uv sync
 
 gdkb --kb examples/unity-starfall/kb tables build
@@ -93,7 +93,7 @@ gdkb --kb kb index && gdkb --kb kb verify
 
 ```bash
 gdkb --kb /path/to/kb serve                                  # stdio，本机 Agent 使用
-gdkb --kb /path/to/kb serve --transport http --host 0.0.0.0  # 团队共享服务 :8000/mcp
+gdkb --kb /path/to/kb serve --transport http --host 0.0.0.0  # 共享 HTTP 服务 :8000/mcp（商业用途须另行获得许可）
 ```
 
 | 客户端 | 配置 |
@@ -131,4 +131,6 @@ tests/             pytest 测试（基于示例工程运行）
 
 ## 许可证
 
-[PolyForm Strict License 1.0.0](LICENSE) —— 源码可见（source-available），仅限个人非商业评估与试用（完整条款见 [LICENSE](LICENSE)）。未经维护者另行书面许可，禁止修改、再分发或用于商业及团队生产环境。
+[PolyForm Strict License 1.0.0](LICENSE) —— 源码可见（source-available），允许用于任何非商业目的（含个人研究、学习与业余项目）及条款定义的非商业组织（完整条款见 [LICENSE](LICENSE)）。未经维护者另行书面许可，禁止分发本软件、禁止修改或制作衍生作品，并禁止一切商业用途。
+
+文档中提及的 Unity、Unreal Engine、OpenWiki 等第三方产品名称均为其各自所有者的商标；GameDevKB 为独立项目，与上述厂商无关联或背书关系。

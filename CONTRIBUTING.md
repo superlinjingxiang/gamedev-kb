@@ -4,7 +4,7 @@ Bug reports, issues, and feedback are welcome. GameDevKB aims to stay small, dep
 
 ## License & Contributions
 
-GameDevKB is **source-available** under the [PolyForm Strict License 1.0.0](LICENSE) — it is **not** OSI open-source software. Under that license, you may view and run the software for personal, non-commercial evaluation and trial only; modification, redistribution, and commercial or team production use require separate written permission.
+GameDevKB is **source-available** under the [PolyForm Strict License 1.0.0](LICENSE) — it is **not** OSI open-source software. Under that license, you may use the software for noncommercial purposes (including personal study, research, and hobby projects) and noncommercial organizations; distributing the software, making modifications or derivative works, and any commercial use require separate written permission.
 
 Because the license does not grant general modification or redistribution rights, please open an issue to discuss ideas before preparing code changes. By voluntarily submitting any patch, pull request, or other contribution to this repository, you confirm that you have the right to submit it and agree to grant the GameDevKB maintainers a perpetual, worldwide, royalty-free, irrevocable license to use, reproduce, modify, distribute, and relicense your contribution as part of the project (including under commercial or future license terms).
 

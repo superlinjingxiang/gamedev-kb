@@ -75,7 +75,7 @@ A knowledge base is split into **domains** that sit side by side (for example `c
 ## Quick start
 
 ```bash
-git clone <this repo> && cd gamedev-kb
+git clone https://github.com/superlinjingxiang/gamedev-kb.git && cd gamedev-kb
 pip install -e ".[mcp]"                 # or: uv sync
 
 gdkb --kb examples/unity-starfall/kb tables build
@@ -98,7 +98,7 @@ gdkb --kb kb index && gdkb --kb kb verify
 
 ```bash
 gdkb --kb /path/to/kb serve                                  # stdio, for a local agent
-gdkb --kb /path/to/kb serve --transport http --host 0.0.0.0  # shared team server on :8000/mcp
+gdkb --kb /path/to/kb serve --transport http --host 0.0.0.0  # shared HTTP server on :8000/mcp (commercial use requires separate permission)
 ```
 
 | Client | Configuration |
@@ -136,4 +136,6 @@ Bug reports, issues, and feedback are welcome; see [CONTRIBUTING.md](CONTRIBUTIN
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE) — source-available for personal, non-commercial evaluation and trial only (see [LICENSE](LICENSE) for full terms). Modification, redistribution, and commercial or team production use require separate written permission.
+[PolyForm Strict License 1.0.0](LICENSE) — source-available for noncommercial purposes (including personal study, research, and hobby projects) and noncommercial organizations (see [LICENSE](LICENSE) for full terms). Distributing the software, making modifications or derivative works, and any commercial use are prohibited without separate written permission.
+
+Unity, Unreal Engine, OpenWiki, and other third-party product names mentioned in the documentation are trademarks of their respective owners; GameDevKB is an independent project and is not affiliated with or endorsed by them.

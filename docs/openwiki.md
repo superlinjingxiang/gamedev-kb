@@ -33,7 +33,7 @@ openwiki:
 - **Separate mirror checkout**: `gdkb openwiki` clones/fetches into `workdir` with `GIT_LFS_SKIP_SMUDGE=1` and checks out a detached HEAD, leaving developer checkouts untouched.
 - **Incremental state**: before an `update` run, previously published pages and `<kb>/.state/<domain>/` (`.claims`, `.page-manifest.json`, `.last-update.json`) are copied into the mirror so unchanged pages short-circuit. If an unfinished `.run.json` queue is present, it resumes instead.
 - **Completion check**: nothing is published unless the CLI exits 0, `.run.json` is gone, `.last-update.json` reports `status: "complete"`, and `gitHead` matches the checked-out commit.
-- **Link normalization and indexing**: relative links that point outside the wiki into the source repo are converted to `repo://path#Lx-Ly` (or `link_template` URLs), `code-index.json` is built with line relocation, the target domain folder is swapped in via a staging directory, and the updated state is archived under `<kb>/.state/<domain>/`.
+- **Link normalization and indexing**: relative links that point outside the wiki into the source repo are converted to `repo://path#Lx-Ly` (or `link_template` URLs), `code-index.json` is built with an independent line-relocation implementation compatible with OpenWiki's `repo-lines-v1` evidence format, the target domain folder is swapped in via a staging directory, and the updated state is archived under `<kb>/.state/<domain>/`.
 
 ## Authoring tips for `INSTRUCTIONS.md`
 
